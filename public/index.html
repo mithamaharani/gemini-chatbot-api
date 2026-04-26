@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gemini AI Chatbot</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Gemini AI Chatbot</h1>
+      <button class="dark-mode-toggle" id="dark-mode-btn">🌙 Dark</button>
+    </div>
+    <div id="chat-box" class="chat-box"></div>
+    <form id="chat-form">
+      <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    // Dark Mode Toggle
+    const darkModeBtn = document.getElementById('dark-mode-btn');
+    const htmlElement = document.documentElement;
+    
+    // Check if dark mode preference is saved
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      darkModeBtn.textContent = '☀️ Light';
+    }
+    
+    darkModeBtn.addEventListener('click', function() {
+      document.body.classList.toggle('dark-mode');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('darkMode', 'enabled');
+        darkModeBtn.textContent = '☀️ Light';
+      } else {
+        localStorage.setItem('darkMode', 'disabled');
+        darkModeBtn.textContent = '🌙 Dark';
+      }
+    });
+  </script>
+</body>
+</html>
